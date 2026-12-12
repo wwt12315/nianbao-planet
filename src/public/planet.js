@@ -468,12 +468,19 @@
 
   /* ---------------- 星球观察 ---------------- */
 
-  function renderObservations(list) {
+  let observations = [];
+  let obsExpanded = false;
+
+  function renderObservations() {
     const box = document.getElementById('obs-list');
     box.textContent = '';
-    document.getElementById('obs-empty').hidden = list.length > 0;
+    document.getElementById('obs-empty').hidden = observations.length > 0;
+    box.classList.toggle('is-expanded', obsExpanded);
 
-    for (const item of list) {
+    // 默认只露 3 条，其余折叠，避免把聊天区挤下去
+    const visible = obsExpanded ? observations : observations.slice(0, 3);
+
+    for (const item of visible) {
       const card = App.el('article', 'obs-card');
       const head = App.el('div', 'obs-head');
       head.appendChild(App.el('span', 'obs-author', item.author.nickname));
@@ -482,11 +489,27 @@
       card.appendChild(App.el('p', 'obs-text', item.text));
       box.appendChild(card);
     }
+
+    if (observations.length > 3) {
+      const hiddenCount = observations.length - 3;
+      const toggle = App.el(
+        'button',
+        'obs-toggle',
+        obsExpanded ? '收起' : `展开全部 ${observations.length} 条（还有 ${hiddenCount} 条）`
+      );
+      toggle.type = 'button';
+      toggle.addEventListener('click', () => {
+        obsExpanded = !obsExpanded;
+        renderObservations();
+      });
+      box.appendChild(toggle);
+    }
   }
 
   async function loadObservations() {
     const data = await App.api(`/api/planets/${planetId}/observations`);
-    renderObservations(data.observations || []);
+    observations = data.observations || [];
+    renderObservations();
   }
 
   async function submitObservation(event) {

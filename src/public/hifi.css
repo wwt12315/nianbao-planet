@@ -1566,3 +1566,23 @@ dialog .empty {
   align-items: center;
   gap: 10px;
 }
+
+/* 星球观察：默认 3 条，展开后在区域内滚动，不把聊天挤下去 */
+.obs-list.is-expanded {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.obs-toggle {
+  align-self: center;
+  margin: 2px 0 4px;
+  padding: 6px 14px;
+  border: 1.5px dashed rgba(216, 249, 79, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--hi-lime);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
