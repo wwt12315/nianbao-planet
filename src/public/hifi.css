@@ -1535,3 +1535,15 @@ dialog .empty {
 #action-dialog .dialog-actions {
   padding: 4px 16px 14px;
 }
+
+.import-skip {
+  align-self: center;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: #6c6f68;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

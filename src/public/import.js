@@ -334,6 +334,12 @@
       showNotice('确认保存后，会自动共享到这颗星球。', 'ok');
     }
 
+    // 从弹窗直接进「手动填写」
+    if (params.get('manual')) {
+      setSource('manual');
+      showNotice('直接填字段就行，填完点保存。', 'ok');
+    }
+
     // 从「导入报告」弹窗带过来的链接
     const prefillLink = params.get('link');
     if (prefillLink) {

@@ -34,6 +34,10 @@
     openDialog(importDialog);
   });
 
+  document.getElementById('import-skip').addEventListener('click', () => {
+    location.href = '/import?manual=1';
+  });
+
   importFile.addEventListener('change', () => {
     const file = importFile.files && importFile.files[0];
     if (!file) return;
@@ -105,7 +109,8 @@
     }
 
     if (!link) {
-      App.toast('粘贴链接，或加一张截图', 'error');
+      // 没填链接也放行：直接进导入页，用「手动填写」或「粘贴文案」
+      location.href = '/import?manual=1';
       return;
     }
     location.href = `/import?link=${encodeURIComponent(link)}`;
