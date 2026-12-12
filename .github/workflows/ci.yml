@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 前端静态检查
+        run: node tools/check.js
+
+      - name: 接口回归测试
+        run: |
+          NIANBAO_DATA_DIR="$RUNNER_TEMP/nianbao-data" PORT=3299 HOST=127.0.0.1 node server.js &
+          sleep 2
+          node tools/test-flow.js http://127.0.0.1:3299
+
+      - name: 链接解析单元测试
+        run: node tools/test-link.js

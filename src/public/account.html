@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>账号 · 年报星球</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/space-theme.css">
+  <link rel="stylesheet" href="/hifi.css">
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand brand-sm" href="/space">
+        <span class="brand-mark">星</span>
+        <span class="brand-name">年报星球</span>
+      </a>
+      <nav class="nav">
+        <a href="/space">我的太空</a>
+        <a href="/reports">我的星球</a>
+        <a href="/account" class="active">账号</a>
+      </nav>
+      <div class="user-box">
+        <label class="avatar avatar-edit" id="avatar" for="avatar-file" title="点击更换头像">·</label>
+        <input type="file" id="avatar-file" accept="image/*" hidden>
+        <span class="user-meta">
+          <strong id="nickname">加载中</strong>
+          <span class="role-badge" id="role-badge">…</span>
+        </span>
+        <button class="btn btn-ghost" id="logout-btn" type="button">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="greeting">你好</h1>
+      <p class="muted" id="hero-sub">正在加载你的账号信息…</p>
+    </section>
+
+    <div class="grid">
+      <article class="card card-dashed">
+        <h2>接下来做什么</h2>
+        <p class="muted">报告导入后，星球的洞察才会长出来。</p>
+        <div class="row-gap">
+          <a class="btn btn-primary btn-sm" href="/import">导入年报</a>
+          <a class="btn btn-ghost btn-sm" href="/space">回到太空</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>账号资料</h2>
+        <p class="muted">昵称会展示给其他用户。</p>
+        <form id="profile-form" class="form" novalidate>
+          <label class="field">
+            <span class="field-label">昵称</span>
+            <input class="input" name="nickname" maxlength="20" placeholder="请输入昵称" required>
+          </label>
+          <button class="btn btn-primary" type="submit">保存昵称</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>修改密码</h2>
+        <p class="muted">修改后，其他设备上的登录会被退出。</p>
+        <form id="password-form" class="form" novalidate>
+          <label class="field">
+            <span class="field-label">原密码</span>
+            <input class="input" name="oldPassword" type="password" autocomplete="current-password" placeholder="请输入原密码" required>
+          </label>
+          <label class="field">
+            <span class="field-label">新密码</span>
+            <input class="input" name="newPassword" type="password" autocomplete="new-password" placeholder="至少 6 位" required>
+          </label>
+          <button class="btn btn-primary" type="submit">更新密码</button>
+        </form>
+      </article>
+    </div>
+
+    <section class="card" id="admin-card" hidden>
+      <div class="row-between">
+        <h2>用户管理</h2>
+        <span class="muted" id="user-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>用户</th>
+              <th>角色</th>
+              <th>注册时间</th>
+              <th>最近登录</th>
+              <th class="ta-right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="user-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

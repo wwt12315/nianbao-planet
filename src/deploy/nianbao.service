@@ -1,0 +1,17 @@
+[Unit]
+Description=Nianbao Planet
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nianbao
+Environment=HOST=127.0.0.1
+Environment=PORT=3210
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

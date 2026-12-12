@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册 · 年报星球</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/space-theme.css">
+  <link rel="stylesheet" href="/hifi.css">
+</head>
+<body class="auth-body">
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <div class="brand">
+        <span class="brand-mark">星</span>
+        <span class="brand-name">年报星球</span>
+      </div>
+      <h1 class="auth-title">创建账号</h1>
+      <p class="auth-sub">注册后即可登录使用全部功能</p>
+
+      <form id="register-form" class="form" novalidate>
+        <label class="field">
+          <span class="field-label">昵称</span>
+          <input class="input" name="nickname" maxlength="20" autocomplete="nickname" placeholder="别人看到的名字，如：徐国" required autofocus>
+        </label>
+        <label class="field">
+          <span class="field-label">账号</span>
+          <input class="input" name="username" maxlength="48" autocomplete="username" placeholder="手机号、邮箱、工号都行，如 330977626@qq.com" required>
+        </label>
+        <label class="field">
+          <span class="field-label">密码</span>
+          <input class="input" name="password" type="password" autocomplete="new-password" placeholder="至少 6 位" required>
+        </label>
+        <label class="field">
+          <span class="field-label">确认密码</span>
+          <input class="input" name="confirm" type="password" autocomplete="new-password" placeholder="再输入一次密码" required>
+        </label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="btn btn-primary" id="submit-btn" type="submit">注 册</button>
+      </form>
+
+      <p class="auth-foot">已有账号？<a href="/login">去登录</a></p>
+      <p class="hint">第一个注册的账号会自动成为管理员</p>
+    </section>
+  </main>
+  <script src="/auth.js" data-mode="register"></script>
+</body>
+</html>

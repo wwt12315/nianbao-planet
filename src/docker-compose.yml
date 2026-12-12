@@ -1,0 +1,10 @@
+services:
+  nianbao:
+    build: .
+    container_name: nianbao
+    restart: unless-stopped
+    ports:
+      - "3210:3210"
+    volumes:
+      # 数据（用户、报告、图片、会话）都存在这里，重建容器不丢
+      - ./data:/app/data

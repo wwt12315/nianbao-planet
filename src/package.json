@@ -1,0 +1,17 @@
+{
+  "name": "nianbao-planet",
+  "version": "0.2.0",
+  "private": true,
+  "description": "年报星球：导入年度报告，生成带证据的洞察，在朋友星球里共享与聊天（零依赖）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tools/test-flow.js",
+    "test:image": "node tools/test-image.js",
+    "check": "node tools/check.js",
+    "seed": "node tools/seed-demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我的星球 · 年报星球</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/space-theme.css">
+  <link rel="stylesheet" href="/hifi.css">
+</head>
+<body class="app-body reports-body">
+  <main class="container myplanet-main">
+    <section class="planet-stage">
+      <div class="stage stage-md">
+        <div class="stage-planet" id="my-planet"></div>
+      </div>
+      <div class="planet-bubbles" id="bubble-field"></div>
+    </section>
+
+    <p class="planet-hint" id="my-hint"></p>
+
+    <div class="myplanet-head">
+      <h2 class="list-title">已有报告 <span class="my-count-num" id="my-count"></span></h2>
+      <button class="btn btn-primary btn-sm" id="import-open" type="button">＋ 导入报告</button>
+    </div>
+
+    <div class="report-list" id="report-list"></div>
+    <p class="empty" id="reports-empty" hidden>还没有报告。先导入一份年报。</p>
+  </main>
+
+  <dialog id="import-dialog">
+    <form class="dialog-body import-sheet" id="import-form" novalidate>
+      <input class="input import-link" id="import-link" placeholder="输入年报链接" autocomplete="off">
+
+      <div class="import-image-line">
+        <label class="import-image" for="import-file">
+          <img id="import-preview" alt="图片预览" hidden>
+          <span id="import-plus" aria-hidden="true">＋</span>
+        </label>
+        <input type="file" id="import-file" accept="image/*" hidden>
+        <span class="import-image-label" id="import-image-label">添加图片</span>
+      </div>
+
+      <button class="btn btn-primary import-wide" type="button" id="import-scan">扫码添加</button>
+      <input type="file" id="scan-file" accept="image/*" capture="environment" hidden>
+      <button class="btn btn-primary import-wide" type="submit">创建</button>
+    </form>
+  </dialog>
+
+  <dialog id="insight-dialog">
+    <div class="dialog-body">
+      <div class="insight-eyebrow" id="dialog-eyebrow">个人洞察</div>
+      <h2 id="dialog-title"></h2>
+      <p class="insight-body" id="dialog-body"></p>
+      <p class="insight-q" id="dialog-question"></p>
+      <ul class="evidence" id="dialog-evidence"></ul>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="all-dialog">
+    <div class="dialog-body">
+      <h2>全部洞察</h2>
+      <div class="all-list" id="all-list"></div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/shared.js"></script>
+  <script src="/doodles.js"></script>
+  <script src="/hifi.js"></script>
+  <script src="/vendor/jsQR.js"></script>
+  <script src="/reports.js"></script>
+</body>
+</html>

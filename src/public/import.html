@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>导入年报 · 年报星球</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/space-theme.css">
+  <link rel="stylesheet" href="/hifi.css">
+</head>
+<body class="app-body">
+  <main class="container">
+    <a class="back" href="/reports">← 返回报告库</a>
+
+    <section class="hero">
+      <h1>导入年报</h1>
+      <p class="muted">粘贴链接、粘贴文案，或者手动填写。原链接和原文只有你自己能看到。</p>
+    </section>
+
+    <section class="card">
+      <div class="source-tabs" id="source-tabs">
+        <button class="source-tab active" data-source="link" type="button">粘贴链接</button>
+        <button class="source-tab" data-source="image" type="button">上传图片</button>
+        <button class="source-tab" data-source="text" type="button">粘贴文案</button>
+        <button class="source-tab" data-source="manual" type="button">手动填写</button>
+      </div>
+
+      <div class="field-grid">
+        <label class="field">
+          <span class="field-label">平台</span>
+          <select class="select" id="platform"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">报告年份</span>
+          <input class="input" id="year" type="number" min="2000" max="2100" step="1">
+        </label>
+      </div>
+
+      <div id="source-link" class="source-panel">
+        <label class="field">
+          <span class="field-label">年报分享链接</span>
+          <input class="input" id="link-input" placeholder="https://…">
+        </label>
+        <div class="row-gap">
+          <button class="btn btn-ghost btn-sm" id="link-btn" type="button">尝试读取链接</button>
+        </div>
+        <p class="preview-line">
+          多数年报是 App 内的 H5 页面，需要登录或由脚本渲染，服务端不一定读得到。读不到就换「粘贴文案」。
+        </p>
+      </div>
+
+      <div id="source-image" class="source-panel" hidden>
+        <label class="field">
+          <span class="field-label">上传年报长图</span>
+          <input class="input input-file" id="image-input" type="file" accept="image/*">
+        </label>
+        <p class="preview-line">
+          PNG / JPG，8MB 以内。手机打开本站时可以直接从相册选截图或拍照。用 Windows 自带的 OCR 读图里的字，不联网；长图会自动切片识别。
+        </p>
+        <div class="image-preview" id="image-preview" hidden>
+          <img id="preview-img" alt="年报图片预览">
+        </div>
+      </div>
+
+      <div id="source-text" class="source-panel" hidden>
+        <label class="field">
+          <span class="field-label">把年报页面上的文字复制进来</span>
+          <textarea class="input" id="text-input" placeholder="例如：&#10;年度歌手：周杰伦&#10;年度歌曲：《晴天》&#10;年度关键词：深夜、粤语、live"></textarea>
+        </label>
+        <div class="row-gap">
+          <button class="btn btn-ghost btn-sm" id="parse-btn" type="button">识别字段</button>
+        </div>
+      </div>
+
+      <p class="notice" id="notice" hidden></p>
+    </section>
+
+    <section class="card" id="fields-card" hidden>
+      <div class="row-between">
+        <h2>确认提取结果</h2>
+        <span class="muted" id="field-hint">识别不准，直接改就行</span>
+      </div>
+      <form class="form" id="fields-form">
+        <div class="field-grid" id="fields"></div>
+        <div class="row-gap">
+          <button class="btn btn-primary" type="submit">保存到我的报告库</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/shared.js"></script>
+  <script src="/import.js"></script>
+</body>
+</html>

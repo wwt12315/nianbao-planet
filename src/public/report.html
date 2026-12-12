@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>报告详情 · 年报星球</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/space-theme.css">
+  <link rel="stylesheet" href="/hifi.css">
+</head>
+<body class="app-body">
+  <main class="container">
+    <a class="back" href="/reports">← 返回报告库</a>
+
+    <section class="hero">
+      <h1 id="title">加载中…</h1>
+      <p class="muted" id="sub"></p>
+    </section>
+
+    <section class="card" id="image-card" hidden>
+      <div class="row-between">
+        <h2>原始报告</h2>
+        <a class="btn btn-ghost btn-sm" id="image-link" href="#" target="_blank" rel="noopener">查看原图</a>
+      </div>
+      <div class="image-preview image-preview-lg">
+        <img id="report-image" alt="原始报告图片">
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>提取到的内容</h2>
+        <span class="muted" id="source-hint"></span>
+      </div>
+      <div class="field-grid" id="fields"></div>
+    </section>
+
+    <div class="section-head">
+      <h2>个人洞察</h2>
+      <span class="muted">每条结论都标了出处</span>
+    </div>
+    <div class="insight-list" id="insights"></div>
+    <p class="empty" id="insights-empty" hidden>这份报告里的信息还不足以生成洞察，补几个字段试试。</p>
+
+    <section class="card" id="share-card">
+      <h2>分享给星球</h2>
+      <p class="muted">勾选后，这个星球的居民才能看到；你还可以隐藏个别字段。</p>
+      <div id="share-rows"></div>
+      <p class="empty" id="share-empty" hidden>你还没有加入任何星球，先去创建或者加入一个。</p>
+    </section>
+
+    <div class="row-gap" id="danger-zone">
+      <button class="btn btn-danger" id="delete-btn" type="button">删除这份报告</button>
+    </div>
+  </main>
+
+  <script src="/shared.js"></script>
+  <script src="/report.js"></script>
+</body>
+</html>

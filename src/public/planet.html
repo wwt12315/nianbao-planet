@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>星球 · 年报星球</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/space-theme.css">
+  <link rel="stylesheet" href="/hifi.css">
+</head>
+<body class="app-body">
+  <main class="container planet-main">
+    <div class="planet-top">
+      <a class="planet-back" href="/space" aria-label="返回太空">←</a>
+      <div class="planet-avatars" id="planet-avatars"></div>
+    </div>
+
+    <section class="planet-stage">
+      <div class="stage stage-md">
+        <div class="stage-planet" id="planet-circle"></div>
+      </div>
+      <div class="planet-bubbles" id="bubble-field"></div>
+    </section>
+
+    <p class="planet-hint" id="planet-hint"></p>
+
+    <div class="planet-keywords" id="planet-keywords"></div>
+
+    <div class="planet-actions">
+      <div class="action-links">
+        <button class="link-btn" id="share-btn" type="button">共享已有报告</button>
+        <button class="link-btn" id="reports-btn" type="button">星球档案</button>
+        <button class="link-btn" id="invite-btn" type="button" hidden>邀请朋友</button>
+      </div>
+      <a class="btn btn-primary btn-sm" id="upload-btn" href="/import">＋ 上传报告</a>
+    </div>
+
+    <section class="planet-observations">
+      <div class="row-between">
+        <h2 class="list-title">星球观察</h2>
+        <button class="link-btn" id="obs-btn" type="button">写一条</button>
+      </div>
+      <div class="obs-list" id="obs-list"></div>
+      <p class="empty" id="obs-empty" hidden>还没有观察，写一句你注意到的细节。</p>
+    </section>
+
+    <section class="chat chat-inline">
+      <div class="chat-list" id="chat-list"></div>
+      <div class="composer-card" id="composer-card" hidden>
+        <div class="composer-card-text">
+          <div class="composer-card-title" id="composer-card-title"></div>
+          <div class="composer-card-question" id="composer-card-question"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="cancel-card" type="button">取消</button>
+      </div>
+      <form class="composer" id="composer">
+        <input id="chat-input" maxlength="500" placeholder="说点什么…" autocomplete="off">
+        <button class="btn btn-primary btn-sm" type="submit">发送</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="insight-dialog">
+    <div class="dialog-body">
+      <div class="insight-eyebrow" id="dialog-eyebrow">星球洞察</div>
+      <h2 id="dialog-title"></h2>
+      <p class="insight-body" id="dialog-body"></p>
+      <p class="insight-q" id="dialog-question"></p>
+      <ul class="evidence" id="dialog-evidence"></ul>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>关闭</button>
+        <button class="btn btn-primary" id="dialog-chat" type="button">聊聊这个</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="all-dialog">
+    <div class="dialog-body">
+      <h2>全部洞察</h2>
+      <div class="all-list" id="all-list"></div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="share-dialog">
+    <div class="dialog-body">
+      <h2>共享我的报告</h2>
+      <p class="hint-line">勾选后，这颗星球的其他居民才能看到这份报告；想隐藏个别字段，去报告详情页设置。</p>
+      <div id="share-list"></div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>取消</button>
+        <button class="btn btn-primary" id="share-save" type="button">保存</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="reports-dialog">
+    <div class="dialog-body">
+      <h2>星球档案</h2>
+      <div class="report-list" id="shared-list"></div>
+      <p class="empty" id="shared-empty" hidden>还没有人共享报告。</p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="invite-dialog">
+    <div class="dialog-body">
+      <h2>邀请朋友</h2>
+      <p class="hint-line">把邀请码或链接发给朋友，他们登录后就能加入这颗星球。</p>
+      <div class="invite-code" id="invite-code">······</div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>关闭</button>
+        <button class="btn btn-primary" id="copy-invite" type="button">复制邀请链接</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="obs-dialog">
+    <form class="dialog-body form" id="obs-form" novalidate>
+      <h2>写一条星球观察</h2>
+      <p class="hint-line">一句话就好，比如「你俩的点歌时间惊人地重合」。</p>
+      <label class="field">
+        <span class="field-label">观察</span>
+        <textarea class="input" id="obs-text" maxlength="140" placeholder="写下你注意到的细节…"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>取消</button>
+        <button class="btn btn-primary" type="submit">发布</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/shared.js"></script>
+  <script src="/doodles.js"></script>
+  <script src="/hifi.js"></script>
+  <script src="/planet.js"></script>
+</body>
+</html>

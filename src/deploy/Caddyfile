@@ -1,0 +1,7 @@
+# Caddy 会自动申请并续期 HTTPS 证书，比 nginx + certbot 少一步
+# 用法：把 nianbao.example.com 换成你的域名，放到 /etc/caddy/Caddyfile 后 systemctl reload caddy
+
+nianbao.example.com {
+    encode gzip
+    reverse_proxy 127.0.0.1:3210
+}

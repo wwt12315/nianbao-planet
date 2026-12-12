@@ -1,0 +1,8 @@
+node_modules/
+data/
+.tmp/
+shots/
+*.log
+
+# 本机运维用的转发脚本，不属于作品代码
+/tools/
