@@ -171,7 +171,7 @@
     title.textContent = planet.name;
 
     const art = App.el('div', 'stage-planet-art');
-    art.innerHTML = App.hifiMoon();
+    art.innerHTML = App.hifiDisc(selected, true);
     stagePlanet.appendChild(art);
     stagePlanet.appendChild(App.el('span', 'stage-planet-label', planet.name));
 
@@ -202,7 +202,7 @@
       disc.type = 'button';
       if (index === selected) disc.classList.add('active');
       const thumb = App.el('span', 'disc-thumb');
-      thumb.innerHTML = App.hifiDisc(index + item.name.length);
+      thumb.innerHTML = App.hifiDisc(index);
       disc.appendChild(thumb);
       disc.appendChild(App.el('span', 'switcher-label', index === selected ? '当前星球' : item.name));
       disc.addEventListener('click', () => selectIndex(index));
