@@ -1547,3 +1547,16 @@ dialog .empty {
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+/* 导入页页签：高保真白底 + 荧光绿选中 */
+.source-tab {
+  background: #ffffff;
+  border: 1.5px dashed #cfd3cc;
+  color: #3d403a;
+}
+
+.source-tab.active {
+  background: var(--hi-lime);
+  border-color: var(--hi-lime);
+  color: #111111;
+}
