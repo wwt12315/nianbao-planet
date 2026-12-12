@@ -22,7 +22,6 @@
       <div class="row-between">
         <h2>原始报告</h2>
         <a class="btn btn-ghost btn-sm" id="image-link" href="#" target="_blank" rel="noopener">查看原图</a>
-      <a class="btn btn-ghost btn-sm" id="edit-link" href="#">编辑</a>
       </div>
       <div class="image-preview image-preview-lg">
         <img id="report-image" alt="原始报告图片">
@@ -32,7 +31,10 @@
     <section class="card">
       <div class="row-between">
         <h2>提取到的内容</h2>
-        <span class="muted" id="source-hint"></span>
+        <span class="card-actions">
+          <a class="btn btn-ghost btn-sm" id="edit-link" href="#">编辑</a>
+          <span class="muted" id="source-hint"></span>
+        </span>
       </div>
       <div class="field-grid" id="fields"></div>
     </section>

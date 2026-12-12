@@ -26,75 +26,16 @@
 
   function setSource(next) {
     sourceType = next;
-    async function loadEditList() {
-    const list = document.getElementById('edit-report-list');
-    if (!list) return;
-    list.textContent = '';
-    try {
-      const data = await App.api('/api/reports');
-      const reports = data.reports || [];
-      document.getElementById('edit-report-empty').hidden = reports.length > 0;
-      for (const report of reports) {
-        const card = App.el('a', 'report-card');
-        card.href = `/import?edit=${encodeURIComponent(report.id)}`;
-        const icon = App.el('span');
-        icon.innerHTML = App.platformIcon(report.platform);
-        card.appendChild(icon.firstElementChild);
-        const body = App.el('span', 'report-row-body');
-        body.appendChild(App.el('span', 'report-row-title', `${report.platformLabel}年度报告`));
-        body.appendChild(App.el('span', 'report-row-sub', `${report.year}`));
-        card.appendChild(body);
-        card.appendChild(App.el('span', 'report-row-cta', '编辑'));
-        list.appendChild(card);
-      }
-    } catch (err) {
-      showNotice(err.message);
-    }
-  }
-  for (const tab of document.querySelectorAll('.source-tab')) {
+    for (const tab of document.querySelectorAll('.source-tab')) {
       tab.classList.toggle('active', tab.dataset.source === next);
     }
     document.getElementById('source-link').hidden = next !== 'link';
     document.getElementById('source-image').hidden = next !== 'image';
     document.getElementById('source-text').hidden = next !== 'text';
-    document.getElementById('source-edit').hidden = next !== 'edit';
     if (next === 'manual') fieldsCard.hidden = false;
-    if (next === 'edit') {
-      if (editReportId) {
-        document.getElementById('source-edit').hidden = true;
-        fieldsCard.hidden = false;
-      } else {
-        fieldsCard.hidden = true;
-        loadEditList();
-      }
-    }
+
   }
 
-  async function loadEditList() {
-    const list = document.getElementById('edit-report-list');
-    if (!list) return;
-    list.textContent = '';
-    try {
-      const data = await App.api('/api/reports');
-      const reports = data.reports || [];
-      document.getElementById('edit-report-empty').hidden = reports.length > 0;
-      for (const report of reports) {
-        const card = App.el('a', 'report-card');
-        card.href = `/import?edit=${encodeURIComponent(report.id)}`;
-        const icon = App.el('span');
-        icon.innerHTML = App.platformIcon(report.platform);
-        card.appendChild(icon.firstElementChild);
-        const body = App.el('span', 'report-row-body');
-        body.appendChild(App.el('span', 'report-row-title', `${report.platformLabel}年度报告`));
-        body.appendChild(App.el('span', 'report-row-sub', `${report.year}`));
-        card.appendChild(body);
-        card.appendChild(App.el('span', 'report-row-cta', '编辑'));
-        list.appendChild(card);
-      }
-    } catch (err) {
-      showNotice(err.message);
-    }
-  }
   for (const tab of document.querySelectorAll('.source-tab')) {
     tab.addEventListener('click', () => setSource(tab.dataset.source));
   }
@@ -416,7 +357,7 @@
       platformSelect.value = report.platform;
       yearInput.value = report.year;
       renderFields(report.fields || {});
-      setSource('edit');
+      setSource('manual');
       document.title = '编辑报告 · 年报星球';
       const submitBtn = document.querySelector('#fields-form button[type="submit"]');
       if (submitBtn) submitBtn.textContent = '保存修改';

@@ -1560,3 +1560,9 @@ dialog .empty {
   border-color: var(--hi-lime);
   color: #111111;
 }
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
