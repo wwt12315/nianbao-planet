@@ -982,6 +982,25 @@ async function handleApi(req, res, pathname) {
         insights: personalInsightList(db, report, user),
       });
     }
+    if (method === 'PUT') {
+      const body = await readJsonBody(req);
+      const platform = schema.platformInfo(String(body.platform || report.platform)).key;
+      const year = Number(body.year) || report.year;
+      const allowed = new Set(schema.fieldsFor(platform).map((f) => f.key));
+      const fields = {};
+      for (const [key, value] of Object.entries(body.fields || {})) {
+        if (!allowed.has(key)) continue;
+        if (value == null || value === '' || (Array.isArray(value) && !value.length)) continue;
+        fields[key] = value;
+      }
+      report.platform = platform;
+      report.year = year;
+      report.fields = fields;
+      report.updatedAt = new Date().toISOString();
+      store.save();
+      return sendJson(res, 200, { ok: true, report: reportView(db, report, user) });
+    }
+
     if (method === 'DELETE') {
       db.reports = db.reports.filter((r) => r.id !== report.id);
       db.shares = db.shares.filter((s) => s.reportId !== report.id);

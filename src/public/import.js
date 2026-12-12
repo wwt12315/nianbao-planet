@@ -16,6 +16,7 @@
   let rawText = '';
   let imageId = null;
   let targetPlanetId = null;
+  let editReportId = null;
 
   function showNotice(message, kind) {
     notice.hidden = false;
@@ -272,6 +273,19 @@
 
     button.disabled = true;
     try {
+      if (editReportId) {
+        await App.api(`/api/reports/${editReportId}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            platform: platformSelect.value,
+            year: Number(yearInput.value),
+            fields,
+          }),
+        });
+        location.href = `/report?id=${encodeURIComponent(editReportId)}`;
+        return;
+      }
+
       const res = await App.api('/api/reports', {
         method: 'POST',
         body: JSON.stringify({
@@ -332,6 +346,22 @@
 
     if (targetPlanetId) {
       showNotice('确认保存后，会自动共享到这颗星球。', 'ok');
+    }
+
+    // 编辑已有报告：/import?edit=<id>
+    editReportId = params.get('edit');
+    if (editReportId) {
+      const data = await App.api(`/api/reports/${editReportId}`);
+      const report = data.report;
+      platformSelect.value = report.platform;
+      yearInput.value = report.year;
+      renderFields(report.fields || {});
+      setSource('manual');
+      document.getElementById('source-tabs').hidden = true;
+      document.title = '编辑报告 · 年报星球';
+      const submitBtn = document.querySelector('#fields-form button[type="submit"]');
+      if (submitBtn) submitBtn.textContent = '保存修改';
+      showNotice('改完点「保存修改」，原报告会被更新。', 'ok');
     }
 
     // 从弹窗直接进「手动填写」

@@ -187,6 +187,9 @@
     renderShares();
   }
 
+  const editLink = document.getElementById('edit-link');
+  if (editLink) editLink.href = `/import?edit=${encodeURIComponent(reportId)}`;
+
   document.getElementById('delete-btn').addEventListener('click', async () => {
     if (!confirm('删除后无法恢复，确定删除这份报告吗？')) return;
     try {
