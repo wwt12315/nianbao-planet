@@ -5,6 +5,8 @@
 [![CI](https://github.com/wwt12315/nianbao-planet/actions/workflows/ci.yml/badge.svg)](https://github.com/wwt12315/nianbao-planet/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-d8f94f.svg)](LICENSE)
 
+**在线体验**：<http://39.105.187.195:3210> · 演示账号 `demo_lan` / `demo123456`
+
 ![高保真全局](product/高保真/00-高保真全局.png)
 
 ## 这是什么
