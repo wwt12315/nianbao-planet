@@ -1465,3 +1465,73 @@ dialog .empty {
   cursor: pointer;
   overflow: hidden;
 }
+
+/* 我的太空：标题下的副标题 */
+.stage-subtitle {
+  margin: 4px 0 0;
+  color: #8f9296;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.space-body .stage-subtitle {
+  margin-top: 2px;
+}
+
+/* ---------- 添加星球弹窗（高保真：小白卡三行） ---------- */
+
+#action-dialog {
+  width: min(80vw, 300px);
+  max-width: 300px;
+  padding: 0;
+  border: 2px dashed #cfd3cc;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+#action-dialog .dialog-body {
+  padding: 6px 0 0;
+}
+
+#action-dialog h2 {
+  display: none;
+}
+
+#action-dialog .action-list {
+  display: flex;
+  flex-direction: column;
+}
+
+#action-dialog .action-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px 18px;
+  border: none;
+  border-bottom: 1.5px dashed #e7e9e2;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111111;
+  font-size: 14px;
+  text-align: left;
+}
+
+#action-dialog .action-item:last-of-type {
+  border-bottom: none;
+}
+
+#action-dialog .action-item::after {
+  content: '›';
+  color: #9aa09a;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#action-dialog .action-item:active {
+  background: #f4f6ec;
+}
+
+#action-dialog .dialog-actions {
+  padding: 4px 16px 14px;
+}

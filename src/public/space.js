@@ -58,9 +58,66 @@
     openDialog(joinDialog, 'code');
   });
 
+  const scanJoinFile = document.getElementById('scan-join-file');
+
+  async function decodeQrImage(file) {
+    if (typeof window.jsQR !== 'function') return '';
+    const bitmap = await createImageBitmap(file);
+    const maxSide = 1400;
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    const image = ctx.getImageData(0, 0, width, height);
+    const result = window.jsQR(image.data, width, height);
+    return result && result.data ? result.data : '';
+  }
+
+  function extractInviteCode(text) {
+    const raw = String(text || '');
+    const fromLink = raw.match(/[?&]join=([A-Za-z0-9]+)/);
+    if (fromLink) return fromLink[1].toUpperCase().slice(0, 6);
+    const plain = raw.trim().toUpperCase();
+    if (/^[A-Z0-9]{6}$/.test(plain)) return plain;
+    return '';
+  }
+
+  async function joinByCode(code) {
+    const res = await App.api('/api/planets/join', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+    });
+    location.href = `/planet?id=${encodeURIComponent(res.planet.id)}`;
+  }
+
   document.getElementById('action-scan').addEventListener('click', () => {
-    closeDialog(actionDialog);
-    App.toast('扫码加入还在做，先用邀请码吧', 'error');
+    scanJoinFile.value = '';
+    scanJoinFile.click();
+  });
+
+  scanJoinFile.addEventListener('change', async () => {
+    const file = scanJoinFile.files && scanJoinFile.files[0];
+    if (!file) return;
+    App.toast('正在识别二维码…');
+    try {
+      const text = await decodeQrImage(file);
+      if (!text) {
+        App.toast('没认出二维码，靠近一点重拍', 'error');
+        return;
+      }
+      const code = extractInviteCode(text);
+      if (!code) {
+        App.toast('二维码里没有星球邀请码', 'error');
+        return;
+      }
+      await joinByCode(code);
+    } catch (err) {
+      App.toast(err.message || '识别失败，重拍一张', 'error');
+    }
   });
 
   function current() {
@@ -136,6 +193,7 @@
     const addThumb = App.el('span', 'disc-thumb');
     addThumb.textContent = '+';
     add.appendChild(addThumb);
+    add.appendChild(App.el('span', 'switcher-label', '新增'));
     add.addEventListener('click', () => openDialog(actionDialog));
     switcher.appendChild(add);
 
@@ -144,15 +202,9 @@
       disc.type = 'button';
       if (index === selected) disc.classList.add('active');
       const thumb = App.el('span', 'disc-thumb');
-      const platformKey = guessPlatform(item);
-      if (platformKey) {
-        thumb.innerHTML = App.platformIcon(platformKey);
-        thumb.classList.add('is-logo');
-      } else {
-        thumb.innerHTML = App.hifiDisc(index + item.name.length);
-      }
+      thumb.innerHTML = App.hifiDisc(index + item.name.length);
       disc.appendChild(thumb);
-      disc.appendChild(App.el('span', 'switcher-label', item.name));
+      disc.appendChild(App.el('span', 'switcher-label', index === selected ? '当前星球' : item.name));
       disc.addEventListener('click', () => selectIndex(index));
       switcher.appendChild(disc);
     });
